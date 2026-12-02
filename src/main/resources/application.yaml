@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: systemdoc-poc
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/systemdoc}
+    username: ${SPRING_DATASOURCE_USERNAME:systemdoc}
+    password: ${SPRING_DATASOURCE_PASSWORD:systemdoc}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true

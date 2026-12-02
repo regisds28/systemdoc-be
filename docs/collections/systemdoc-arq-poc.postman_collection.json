@@ -1,0 +1,478 @@
+{
+  "info": {
+    "_postman_id": "823605e0-e9fc-4fef-8b17-8539e050d90e",
+    "name": "systemDoc ARQ POC",
+    "description": "Colecao Postman para os endpoints HTTP da API systemDoc ARQ POC.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53314679",
+    "_collection_link": "https://go.postman.co/collection/53314679-823605e0-e9fc-4fef-8b17-8539e050d90e?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Unidades Tramitadoras",
+      "item": [
+        {
+          "name": "Cadastrar unidade",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sigla\": \"UC\",\n  \"nome\": \"Unidade Central\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/unidades-tramitadoras",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "unidades-tramitadoras"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar unidade por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/unidades-tramitadoras/{{unidadeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "unidades-tramitadoras",
+                "{{unidadeId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar unidades ativas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/unidades-tramitadoras?page=0&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "unidades-tramitadoras"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "size",
+                  "value": "20"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Documentos",
+      "item": [
+        {
+          "name": "Protocolar documento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"protocolo\": \"{{protocolo}}\",\n  \"titulo\": \"Solicitacao de informacoes\",\n  \"tipo\": \"OFICIO\",\n  \"conteudo\": \"Texto do documento\",\n  \"unidadeAtualId\": \"{{unidadeId}}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar documento por id",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/{{documentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "{{documentoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Editar documento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Titulo atualizado\",\n  \"tipo\": \"OFICIO\",\n  \"conteudo\": \"Conteudo atualizado\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/documentos/{{documentoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "{{documentoId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Arquivar documento",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/{{documentoId}}/arquivar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "{{documentoId}}",
+                "arquivar"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar documentos ativos por unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/unidades/{{unidadeId}}/ativos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "unidades",
+                "{{unidadeId}}",
+                "ativos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar documentos arquivados por unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/unidades/{{unidadeId}}/arquivados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "unidades",
+                "{{unidadeId}}",
+                "arquivados"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar documentos pendentes de recebimento por unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/unidades/{{unidadeId}}/pendentes-recebimento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "unidades",
+                "{{unidadeId}}",
+                "pendentes-recebimento"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Listar documentos enviados por unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/unidades/{{unidadeId}}/enviados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "unidades",
+                "{{unidadeId}}",
+                "enviados"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assinaturas",
+      "item": [
+        {
+          "name": "Assinar documentos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documentoIds\": [\n    \"{{documentoId}}\"\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/assinaturas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "assinaturas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tramitacoes",
+      "item": [
+        {
+          "name": "Registrar tramitacao",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documentoId\": \"{{documentoId}}\",\n  \"unidadeOrigemId\": \"{{unidadeId}}\",\n  \"unidadeDestinoId\": \"{{unidadeDestinoId}}\",\n  \"despachante\": \"{{despachante}}\",\n  \"despacho\": \"Encaminho para analise\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tramitacoes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tramitacoes"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Receber tramitacao",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/tramitacoes/{{tramitacaoId}}/recebimentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tramitacoes",
+                "{{tramitacaoId}}",
+                "recebimentos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Recusar tramitacao",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"justificativaRecusa\": \"Destino incorreto\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tramitacoes/{{tramitacaoId}}/recusas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tramitacoes",
+                "{{tramitacaoId}}",
+                "recusas"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "unidadeId",
+      "value": "00000000-0000-0000-0000-000000000001",
+      "type": "string"
+    },
+    {
+      "key": "unidadeDestinoId",
+      "value": "00000000-0000-0000-0000-000000000004",
+      "type": "string"
+    },
+    {
+      "key": "documentoId",
+      "value": "00000000-0000-0000-0000-000000000002",
+      "type": "string"
+    },
+    {
+      "key": "tramitacaoId",
+      "value": "00000000-0000-0000-0000-000000000003",
+      "type": "string"
+    },
+    {
+      "key": "protocolo",
+      "value": "PROTO-2026-0001",
+      "type": "string"
+    },
+    {
+      "key": "despachante",
+      "value": "Usuario Exemplo",
+      "type": "string"
+    }
+  ]
+}
